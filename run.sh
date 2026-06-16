@@ -38,6 +38,7 @@ python3 -m pip install -r backend/requirements.txt
 
 echo -e "\n${YELLOW}[3/3] Installing frontend and script runner dependencies...${RESET}"
 npm install
+npm install --prefix frontend
 
 echo -e "\n${GREEN}Setup complete! Launching development servers...${RESET}"
 echo -e "${CYAN}Frontend running at:${RESET} http://localhost:5173"
