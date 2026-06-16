@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-950 text-zinc-100 font-sans antialiased overflow-x-hidden selection:bg-brand-500/30 selection:text-brand-200;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  @apply bg-zinc-900/60 backdrop-blur-md border border-white/5 shadow-xl transition-all duration-300;
+}
+
+.glass-panel-hover {
+  @apply hover:bg-zinc-900/80 hover:border-white/10 hover:shadow-brand-500/5 hover:shadow-2xl;
+}
+
+.glass-input {
+  @apply w-full bg-zinc-900/50 border border-white/10 rounded-lg px-4 py-2 text-zinc-200 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all duration-200 placeholder-zinc-500;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+}
+
+/* Glow Background Effects */
+.glow-spot {
+  @apply absolute rounded-full blur-[120px] opacity-20 pointer-events-none;
+}
+
+.grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Modern Card Glow */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.card-glow-active::before {
+  background: linear-gradient(to bottom, rgba(139, 92, 246, 0.4), rgba(139, 92, 246, 0.05));
+}
+
+/* Viewport Locking helper classes for authenticated app shell */
+html.auth-active, 
+body.auth-active, 
+#root.auth-active {
+  height: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Sidebar tooltip fade-in */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-fade-in {
+  animation: fade-in 140ms ease-out both;
+}
+
+/* Auth error shake animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-5px); }
+  40%       { transform: translateX(5px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
