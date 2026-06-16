@@ -1,4 +1,4 @@
-# ANTIGRAVITY // AI Career Intelligence Platform
+# CareerPilot AI // AI Career Intelligence Platform
 
 A production-ready, multi-agent AI career advisor, resume analyzer, skill gap assessor, and mock interviewer platform. Built to simulate a premium SaaS startup application, this project highlights full-stack capabilities, system design, and multi-agent AI orchestration.
 
